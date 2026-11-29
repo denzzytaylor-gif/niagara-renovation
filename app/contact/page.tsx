@@ -28,8 +28,7 @@ const contactPageSchema = {
     "telephone": "+16477979471",
     "email": "info@niagararenovationcompany.com",
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "18:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "18:00" },
     ],
   },
 };
@@ -41,7 +40,7 @@ export default function ContactPage() {
     { day: "Wednesday", hours: "8:00 AM – 6:00 PM" },
     { day: "Thursday", hours: "8:00 AM – 6:00 PM" },
     { day: "Friday", hours: "8:00 AM – 6:00 PM" },
-    { day: "Saturday", hours: "9:00 AM – 4:00 PM" },
+    { day: "Saturday", hours: "8:00 AM – 6:00 PM" },
     { day: "Sunday", hours: "Closed" },
   ];
 

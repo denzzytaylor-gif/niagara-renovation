@@ -69,7 +69,7 @@ export default function Footer() {
                 </svg>
                 <div>
                   <a href="tel:6477979471" className="text-white font-bold hover:text-red-400 transition-colors">{PHONE}</a>
-                  <p className="text-gray-500 text-xs">Mon–Fri 8am–6pm, Sat 9am–4pm</p>
+                  <p className="text-gray-500 text-xs">Mon–Sat 8am–6pm</p>
                 </div>
               </div>
               <div className="flex items-start gap-2">
