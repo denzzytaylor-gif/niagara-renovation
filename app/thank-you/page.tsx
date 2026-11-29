@@ -68,7 +68,7 @@ export default function ThankYouPage() {
             </div>
             <div>
               <div className="text-3xl font-black text-white group-hover:text-red-400 transition-colors">{PHONE}</div>
-              <div className="text-gray-500 text-sm">Mon–Fri 8am–6pm &nbsp;&middot;&nbsp; Sat 9am–4pm</div>
+              <div className="text-gray-500 text-sm">Mon–Sat 8am–6pm &nbsp;&middot;&nbsp; Sun closed</div>
             </div>
           </a>
 
