@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import IMAGES from "@/lib/images.json";
 import { SERVICES, CITIES } from "@/lib/data";
 import { ARTICLE_SERVICES, ARTICLE_FEATURED_CITIES, PRIORITY_SERVICES } from "@/lib/links";
+import { fitTitle } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -417,7 +418,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return { title: "Post Not Found" };
 
   return {
-    title: post.title,
+    title: fitTitle(post.title),
     description: post.metaDescription,
     alternates: { canonical: `https://www.niagararenovationcompany.com/blog/${slug}` },
     openGraph: {

@@ -6,7 +6,7 @@ import CTABanner from "@/components/CTABanner";
 import SectionHeading from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
-  title: "Renovation Services in Niagara Region",
+  title: "Renovation Services in Niagara",
   description: "Renovation services across Niagara Region: kitchens, basements, ADUs, additions, bathrooms, roofing, flooring and more. Licensed, insured, free estimates.",
   alternates: { canonical: "https://www.niagararenovationcompany.com/services" },
   openGraph: {

@@ -6,7 +6,7 @@ import CTABanner from "@/components/CTABanner";
 import Breadcrumb from "@/components/Breadcrumb";
 import SectionHeading from "@/components/SectionHeading";
 import { CITIES, SERVICES, PHONE, SERVICE_IMAGES } from "@/lib/data";
-import { serviceLocationTitle, serviceLocationDescription } from "@/lib/seo";
+import { serviceLocationTitle, serviceLocationDescription, fitTitle } from "@/lib/seo";
 import { RELATED_SERVICES, NEARBY_CITIES, SERVICE_ANCHORS, SERVICE_ARTICLES } from "@/lib/links";
 import { buildLocalPage } from "@/lib/local";
 
@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = cityServiceOverrides[`${city.slug}/${service.slug}`]?.metaDescription ?? serviceLocationDescription(service.slug, service.name, city.name);
 
   return {
-    title,
+    title: fitTitle(title),
     description,
     alternates: { canonical: `https://www.niagararenovationcompany.com/${city.slug}/${service.slug}` },
     openGraph: {

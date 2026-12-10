@@ -1,10 +1,11 @@
+import { fitTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import IMAGES from "@/lib/images.json";
 import BlogCard from "@/components/BlogCard";
 import CTABanner from "@/components/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Renovation Tips & Guides for Niagara Homeowners",
+  title: fitTitle("Renovation Tips & Guides for Niagara Homeowners"),
   description: "Renovation guides for Niagara Region homeowners: costs, timelines, permits, planning checklists and design trends from a licensed local contractor.",
   alternates: { canonical: "https://www.niagararenovationcompany.com/blog" },
   openGraph: {

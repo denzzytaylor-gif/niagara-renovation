@@ -4,7 +4,7 @@ import { CITIES, SERVICES } from "@/lib/data";
 import CTABanner from "@/components/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Our Service Area – Niagara Region, Ontario",
+  title: "Niagara Region Service Area",
   description: "We serve all 12 Niagara Region municipalities, including St. Catharines, Niagara Falls, Welland, Grimsby and Niagara-on-the-Lake. Free estimates.",
   alternates: { canonical: "https://www.niagararenovationcompany.com/service-area" },
   openGraph: {

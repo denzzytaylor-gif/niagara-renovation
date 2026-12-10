@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.niagararenovationcompany.com"),
-  title: { default: "Niagara Renovation Company | Licensed Contractors in Niagara Region, ON", template: "%s | Niagara Renovation Company" },
+  title: { default: "Niagara Renovation Company | Niagara Region Contractor", template: "%s | Niagara Renovation Company" },
   description: "Niagara Region's most trusted home renovation contractors. Kitchen, bathroom, basement, roofing & more. Free estimates. Licensed & insured. Call (647) 797-9471.",
   icons: {
     icon: [
@@ -52,11 +52,21 @@ const organizationSchema = {
   },
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Niagara Renovation Company",
+  "url": "https://www.niagararenovationcompany.com/",
+  "inLanguage": "en-CA",
+  "publisher": { "@type": "Organization", "name": "Niagara Renovation Company", "url": "https://www.niagararenovationcompany.com" },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-CA">
       <body className={inter.className}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         <Header />
         <main>{children}</main>
         <Footer />
