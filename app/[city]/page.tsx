@@ -7,7 +7,7 @@ import ServiceCard from "@/components/ServiceCard";
 import SectionHeading from "@/components/SectionHeading";
 import { CITIES, SERVICES, TESTIMONIALS, PHONE } from "@/lib/data";
 import IMAGES from "@/lib/images.json";
-import { cityHubDescription } from "@/lib/seo";
+import { cityHubDescription, fitTitle } from "@/lib/seo";
 
 type CityData = typeof CITIES[number];
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!city) return { title: "City Not Found" };
 
   return {
-    title: `Home Renovations ${city.name}`,
+    title: fitTitle(`Home Renovations ${city.name}`),
     description: cityHubDescription(city.name),
     alternates: { canonical: `https://www.niagararenovationcompany.com/${city.slug}` },
     openGraph: {

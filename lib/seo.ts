@@ -4,6 +4,14 @@
 // so every value returned here is WITHOUT the brand. Never add the brand in a
 // page-level title string — use `title: { absolute: ... }` if a page needs full control.
 
+const BRAND_SUFFIX = " | Niagara Renovation Company";
+
+/** Keeps the full <title> at 60 characters or less where possible: past that, the
+ *  brand suffix is dropped (the page's own words matter more to searchers and AI tools). */
+export function fitTitle(title: string): string | { absolute: string } {
+  return (title + BRAND_SUFFIX).length <= 60 ? title : { absolute: title };
+}
+
 // Primary search term per service family, used as "PRIMARY SERVICE + LOCATION".
 const SERVICE_TITLE_TERMS: Record<string, string> = {
   "basement-finishing": "Basement Renovations",

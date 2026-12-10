@@ -7,7 +7,7 @@ import CityGrid from "@/components/CityGrid";
 import SectionHeading from "@/components/SectionHeading";
 import Link from "next/link";
 import { SERVICES, CITIES, TESTIMONIALS, SERVICE_IMAGES } from "@/lib/data";
-import { serviceLocationTitle, serviceLocationDescription } from "@/lib/seo";
+import { serviceLocationTitle, serviceLocationDescription, fitTitle } from "@/lib/seo";
 import IMAGES from "@/lib/images.json";
 
 export const dynamic = "force-static";
@@ -350,7 +350,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = seo?.description ?? serviceLocationDescription(service.slug, service.name, "Niagara Region");
 
   return {
-    title,
+    title: fitTitle(title),
     description,
     alternates: { canonical: `https://www.niagararenovationcompany.com/services/${service.slug}` },
     openGraph: {

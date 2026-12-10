@@ -2,4 +2,21 @@ User-agent: *
 Allow: /
 Disallow: /thank-you
 
+# AI search and answer engines: welcome to read and cite this site (summary at /llms.txt)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: CCBot
+Allow: /
+Disallow: /thank-you
+
 Sitemap: https://www.niagararenovationcompany.com/sitemap.xml

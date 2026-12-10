@@ -1,3 +1,4 @@
+import { fitTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import IMAGES from "@/lib/images.json";
 import LeadForm from "@/components/LeadForm";
@@ -5,7 +6,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { PHONE, EMAIL, ADDRESS } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Contact Us for a Free Renovation Quote",
+  title: fitTitle("Contact Us for a Free Renovation Quote"),
   description: "Request a free renovation estimate from Niagara Renovation Company. Call (647) 797-9471, email us, or send your project details online.",
   alternates: { canonical: "https://www.niagararenovationcompany.com/contact" },
   openGraph: {
