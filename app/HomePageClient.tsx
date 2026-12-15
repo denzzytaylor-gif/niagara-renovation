@@ -18,7 +18,7 @@ const faqs = [
   { q: "Do you serve all of Niagara Region?", a: "Yes. We serve all 12 municipalities in Niagara Region including St. Catharines, Niagara Falls, Welland, Grimsby, Fort Erie, Niagara-on-the-Lake, and more." },
   { q: "What warranty do you offer?", a: "We offer a comprehensive 5-year warranty on all workmanship, plus manufacturer warranties on all materials and products installed." },
   { q: "Do I need permits for my renovation?", a: "Many renovations require permits in Ontario. We handle the entire permit process on your behalf, ensuring full code compliance throughout the project." },
-  { q: "How do I get a quote?", a: "Simply fill out our online form, call us at (647) 797-9471, or email info@niagararenovationcompany.com. We'll arrange a free in-home consultation and provide a detailed written estimate within 48 hours." },
+  { q: "How do I get a quote?", a: "Simply fill out our online form, call us at (647) 797-9471, or email info@niagararenovationcompany.com. We'll arrange a free in-home consultation to discuss your project and next steps." },
   { q: "Can you help with design and material selection?", a: "Our team includes experienced designers who can help you select materials, colors, and finishes to match your style and budget. Design consultations are included with every project." },
 ];
 
@@ -132,7 +132,7 @@ export default function HomePageClient() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
             >
-              <LeadForm />
+              <LeadForm quoteHelperText="Free quote · No obligation" />
             </motion.div>
           </div>
         </div>
@@ -499,7 +499,10 @@ export default function HomePageClient() {
       </section>
 
       {/* CTA */}
-      <CTABanner />
+      <CTABanner
+        subtitle="Tell us what you’re planning. We’ll follow up to discuss your project and next steps."
+        responseBadgeText="Free Estimates"
+      />
     </>
   );
 }

@@ -7,6 +7,7 @@ import { PHONE } from "@/lib/data";
 interface CTABannerProps {
   title?: string;
   subtitle?: string;
+  responseBadgeText?: string;
   /** Hide the availability label and trust badges (for pages that avoid unconfirmed claims). */
   minimal?: boolean;
 }
@@ -14,6 +15,7 @@ interface CTABannerProps {
 export default function CTABanner({
   title = "Ready to Transform Your Home?",
   subtitle = "Get a free, no-obligation quote from Niagara's most trusted renovation team. We respond within 2 hours.",
+  responseBadgeText = "Response Within 2 Hours",
   minimal = false,
 }: CTABannerProps) {
   const [mounted, setMounted] = useState(false);
@@ -117,7 +119,7 @@ export default function CTABanner({
             <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-gray-400">
               {[
                 { label: "No Obligation" },
-                { label: "Response Within 2 Hours" },
+                { label: responseBadgeText },
                 { label: "Licensed & Insured" },
                 { label: "5-Year Warranty" },
               ].map((badge, i) => (

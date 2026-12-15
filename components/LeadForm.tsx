@@ -11,9 +11,10 @@ interface LeadFormProps {
   /** Hide unconfirmed claims (heading, response time, button wording, badges).
    *  Fields, submission, hidden inputs, redirects and tracking are unchanged. */
   neutral?: boolean;
+  quoteHelperText?: string;
 }
 
-export default function LeadForm({ defaultCity, defaultService, neutral = false }: LeadFormProps) {
+export default function LeadForm({ defaultCity, defaultService, neutral = false, quoteHelperText = "Response within 24 hours · No obligation" }: LeadFormProps) {
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     const payload = Object.fromEntries(new FormData(e.currentTarget).entries());
     fetch(CRM_WEBHOOK_URL, {
@@ -30,7 +31,7 @@ export default function LeadForm({ defaultCity, defaultService, neutral = false 
       {/* Header */}
       <div className="text-center mb-5">
         <h3 className="text-2xl font-black text-white mb-1">{neutral ? "Tell Us About Your Project" : "Get Your FREE Quote"}</h3>
-        {!neutral && <p className="text-red-400 text-sm font-semibold">Response within 24 hours &middot; No obligation</p>}
+        {!neutral && <p className="text-red-400 text-sm font-semibold">{quoteHelperText}</p>}
       </div>
 
       <form
