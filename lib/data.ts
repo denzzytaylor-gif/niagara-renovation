@@ -107,11 +107,12 @@ export const CITIES = [
 ];
 
 export const TESTIMONIALS = [
-  { name: "Sarah M.", city: "St. Catharines", service: "Kitchen Renovations", text: "Niagara Renovation Company completely transformed our outdated kitchen. The team was professional, punctual, and the quality of work is outstanding. We get compliments every time someone visits!", rating: 5 },
-  { name: "Mike D.", city: "Niagara Falls", service: "Bathroom Renovations", text: "They converted our old main bath into a luxurious spa-like retreat. Finished on schedule and on budget. Couldn't be happier with the result!", rating: 5 },
+  { name: "Sarah M.", city: "St. Catharines", serviceSlug: "kitchen-renovations", service: "Kitchen Renovations", text: "Niagara Renovation Company completely transformed our outdated kitchen. The team was professional, punctual, and the quality of work is outstanding. We get compliments every time someone visits!", rating: 5 },
+  { name: "Mike D.", city: "Niagara Falls", serviceSlug: "bathroom-renovations", service: "Bathroom Renovations", text: "They converted our old main bath into a luxurious spa-like retreat. Finished on schedule and on budget. Couldn't be happier with the result!", rating: 5 },
+  // No serviceSlug yet: the Welland basement review stays hidden on the regional basement page until its use is confirmed.
   { name: "Jennifer L.", city: "Welland", service: "Basement Finishing", text: "Our basement went from a storage dungeon to a beautiful rec room and home office. The crew was friendly, clean, and incredibly skilled. Highly recommend!", rating: 5 },
-  { name: "Robert K.", city: "Grimsby", service: "Windows & Doors", text: "Had all 14 windows replaced and a new front door installed. The difference in energy bills and comfort is remarkable. Professional from quote to cleanup.", rating: 5 },
-  { name: "Amanda T.", city: "Niagara-on-the-Lake", service: "Home Additions", text: "They built a beautiful sunroom addition on our heritage home, respecting the existing architecture perfectly. Truly talented craftsmen. Worth every penny.", rating: 5 },
+  { name: "Robert K.", city: "Grimsby", serviceSlug: "windows-and-doors", service: "Windows & Doors", text: "Had all 14 windows replaced and a new front door installed. The difference in energy bills and comfort is remarkable. Professional from quote to cleanup.", rating: 5 },
+  { name: "Amanda T.", city: "Niagara-on-the-Lake", serviceSlug: "home-additions", service: "Home Additions", text: "They built a beautiful sunroom addition on our heritage home, respecting the existing architecture perfectly. Truly talented craftsmen. Worth every penny.", rating: 5 },
 ];
 
 export const SERVICE_IMAGES: Record<string, string> = IMAGES.services as Record<string, string>;
