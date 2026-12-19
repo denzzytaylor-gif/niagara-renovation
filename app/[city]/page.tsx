@@ -45,7 +45,8 @@ export default async function CityPage({ params }: PageProps) {
   const city = CITIES.find(c => c.slug === citySlug);
   if (!city) return notFound();
 
-  const testimonial = TESTIMONIALS.find(t => t.city === city.name) || TESTIMONIALS[0];
+  // Only show a testimonial from this city; never fall back to another city's review.
+  const testimonial = TESTIMONIALS.find(t => t.city === city.name);
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
@@ -198,7 +199,8 @@ export default async function CityPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* TESTIMONIAL */}
+      {/* TESTIMONIAL (only when one exists for this city) */}
+      {testimonial && (
       <section className="py-14 bg-black">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-black text-white mb-6">What {city.name} Homeowners Say</h2>
@@ -216,6 +218,7 @@ export default async function CityPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+      )}
 
       {/* FAQ */}
       <section className="py-14 bg-gray-50">
