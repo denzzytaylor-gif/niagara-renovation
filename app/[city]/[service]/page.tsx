@@ -604,7 +604,7 @@ export default async function CityServicePage({ params }: PageProps) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-black text-gray-900 mb-4">{serviceLabel} in {city.name}: Local Considerations</h2>
           <p className="text-gray-700 text-lg leading-relaxed mb-5">
-            {override ? override.localInsight : local ? local.insight : (city as CityServiceData).cityDesc}
+            {stCatharinesBasement ? (               <>                 Before you frame walls or lay flooring, check the basement after a heavy rain. Look for damp patches, white mineral deposits or water where the wall meets the floor. If dampness keeps coming back, find and fix the source before covering it up. The <a href="https://www.stcatharines.ca/water-utilities-and-services/basement-flooding/" className="text-red-600 font-medium underline">City of St. Catharines basement flooding guide</a> explains what to do if water gets in and how to report flooding.               </>             ) : override ? override.localInsight : local ? local.insight : (city as CityServiceData).cityDesc}
           </p>
           {((city as CityServiceData).neighbourhoods ?? []).length > 0 && (
             <>
