@@ -391,7 +391,7 @@ Ontario's building code requires specific minimum insulation values for basement
 
 ## Egress Windows for Bedrooms
 
-If you want to legally call any basement room a "bedroom," Ontario Building Code requires a minimum-size egress window to allow occupants to escape in an emergency. The minimum opening is 380mm x 545mm (roughly 15" x 21.5") with a sill no more than 1,000mm (39") above the floor.
+Planning a basement bedroom? Before ordering a window, ask your local building department or a qualified designer what emergency escape provisions your layout needs. If an escape window is required, have them confirm the clear opening when the window is fully open, how it opens and whether the window well leaves enough room to get out. A separate basement apartment can have different exit requirements.
 
 ## What Does Basement Finishing Cost in Niagara?
 
