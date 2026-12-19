@@ -756,6 +756,8 @@ export function buildLocalPage(citySlug: string, cityName: string, neighbourhood
   const S = SERVICE_LOCAL[serviceSlug];
   if (!L || !S) return null;
   const c: C = { name: cityName, L, n: neighbourhoods };
+  const stCatharinesBasement = citySlug === "st-catharines" && serviceSlug === "basement-finishing";
+  const basementPermitAnswer = "The City of St. Catharines lists basement finishing as work that requires a building permit.";
 
   const notes = L.traits
     .map((t) => S.notes[t])
@@ -771,7 +773,12 @@ export function buildLocalPage(citySlug: string, cityName: string, neighbourhood
   const traitFaq = L.traits.map((t) => S.traitFaqs[t]).find(Boolean);
 
   const faqs: Faq[] = [
-    S.permitFaq(c),
+    stCatharinesBasement
+      ? {
+          q: S.permitFaq(c).q,
+          a: `${basementPermitAnswer} A separate ESA notification may also be needed for electrical work.`,
+        }
+      : S.permitFaq(c),
     ...(traitFaq ? [traitFaq(c)] : []),
     {
       q: `How long does the work take in ${cityName}?`,
@@ -794,7 +801,14 @@ export function buildLocalPage(citySlug: string, cityName: string, neighbourhood
 
   return {
     hero: S.hero(c),
-    body: [S.lead(c), ...notes, S.approvals(c), close],
+    body: [
+      S.lead(c),
+      ...notes,
+      stCatharinesBasement
+        ? `${basementPermitAnswer} If your plans include a bedroom, bathroom or separate unit, discuss the scope with the City before starting. ${ESA}`
+        : S.approvals(c),
+      close,
+    ],
     planningItems: [...S.items, ...traitItems],
     faqs,
     insight: `${L.setting} ${fact}`,
