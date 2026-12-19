@@ -85,6 +85,11 @@ const serviceKeyInclusions: Record<string, string[]> = {
   ],
 };
 
+const isStCatharinesBasement = (citySlug: string, serviceSlug: string) =>
+  citySlug === "st-catharines" && serviceSlug === "basement-finishing";
+
+const stCatharinesBasementDescription = "Planning basement renovations in St. Catharines? Start with moisture, ceiling height and insulation, then plan the layout and finishes for your home.";
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city: citySlug, service: serviceSlug } = await params;
   const city = CITIES.find(c => c.slug === citySlug);
@@ -93,7 +98,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const image = SERVICE_IMAGES[service.slug] || SERVICE_IMAGES["kitchen-renovations"];
   const title = serviceLocationTitle(service.slug, service.name, city.name);
-  const description = cityServiceOverrides[`${city.slug}/${service.slug}`]?.metaDescription ?? serviceLocationDescription(service.slug, service.name, city.name);
+  const description = isStCatharinesBasement(city.slug, service.slug)
+    ? stCatharinesBasementDescription
+    : cityServiceOverrides[`${city.slug}/${service.slug}`]?.metaDescription ?? serviceLocationDescription(service.slug, service.name, city.name);
 
   return {
     title: fitTitle(title),
@@ -366,7 +373,10 @@ export default async function CityServicePage({ params }: PageProps) {
   const serviceLabel = override?.serviceLabel ?? service.name;
   const local = override ? null : buildLocalPage(city.slug, city.name, (city as CityServiceData).neighbourhoods ?? [], service.slug, SERVICES.findIndex(s => s.slug === service.slug));
   const serviceImage = SERVICE_IMAGES[service.slug] || SERVICE_IMAGES["kitchen-renovations"];
-  const pageDescription = override?.metaDescription ?? serviceLocationDescription(service.slug, service.name, city.name);
+  const stCatharinesBasement = isStCatharinesBasement(city.slug, service.slug);
+  const pageDescription = stCatharinesBasement
+    ? stCatharinesBasementDescription
+    : override?.metaDescription ?? serviceLocationDescription(service.slug, service.name, city.name);
 
   const relatedServices = (RELATED_SERVICES[service.slug] ?? [])
     .map(slug => SERVICES.find(s => s.slug === slug))
@@ -529,7 +539,9 @@ export default async function CityServicePage({ params }: PageProps) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title={override?.bodyH2 ?? cityServiceBodyH2[service.slug]?.(city.name) ?? `Trusted ${service.name} Contractors in ${city.name}`}
-            subtitle={override?.bodySubtitle ?? "Expert craftsmanship, local knowledge, and outstanding results — every time."}
+            subtitle={stCatharinesBasement
+              ? "Plan the layout around moisture, ceiling height and access before choosing finishes."
+              : override?.bodySubtitle ?? "Expert craftsmanship, local knowledge, and outstanding results — every time."}
             image={serviceImage}
             imageAlt={`${serviceLabel} in ${city.name}, Ontario`}
           />
@@ -697,6 +709,13 @@ export default async function CityServicePage({ params }: PageProps) {
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
               <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide mb-3">Helpful Reading</h3>
               <ul className="space-y-2">
+                {stCatharinesBasement && (
+                  <li>
+                    <a href="https://www.stcatharines.ca/applications-licences-and-permits/building-permits/do-i-need-a-building-permit/" className="text-red-600 font-medium hover:underline">
+                      Check St. Catharines building permit requirements
+                    </a>
+                  </li>
+                )}
                 {articles.map(a => (
                   <li key={a.slug}>
                     <Link href={`/blog/${a.slug}`} className="text-red-600 font-medium hover:underline">
