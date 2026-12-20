@@ -70,6 +70,15 @@ export default function LeadForm({ defaultCity, defaultService, neutral = false 
           className="w-full bg-white/5 border border-white/10 focus:border-red-500 focus:outline-none rounded-xl px-4 py-3 text-white placeholder-gray-500 text-sm transition-colors"
         />
 
+        {/* Project address (optional) */}
+        <input
+          type="text"
+          name="address"
+          autoComplete="street-address"
+          placeholder="Project address (optional)"
+          className="w-full bg-white/5 border border-white/10 focus:border-red-500 focus:outline-none rounded-xl px-4 py-3 text-white placeholder-gray-500 text-sm transition-colors"
+        />
+
         {/* Service */}
         <select
           name="service"
