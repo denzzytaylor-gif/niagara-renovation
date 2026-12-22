@@ -250,7 +250,7 @@ const cityServiceOverrides: Record<string, CityServiceOverride> = {
   "st-catharines/kitchen-renovations": {
     metaDescription: "Planning a kitchen renovation or remodel in St. Catharines? Layout, cabinets, countertops and ventilation for older and newer homes, plus permit and ESA basics.",
     offerDescription: "Kitchen renovation projects for homeowners in St. Catharines, Ontario.",
-    heroLine: "Planning a kitchen renovation in St. Catharines? Start with your home's layout, your materials and the approvals your project may need.",
+    heroLine: "Kitchen remodeling in St. Catharines, from custom cabinetry and countertops to new layouts, flooring and lighting. Plan the changes around your home, budget and everyday needs.",
     bodyH2: "Planning a Kitchen Renovation in St. Catharines",
     bodySubtitle: "What to think about before work starts.",
     planningHeading: "Things to Plan For",
@@ -373,7 +373,7 @@ export default async function CityServicePage({ params }: PageProps) {
   const serviceLabel = override?.serviceLabel ?? service.name;
   const local = override ? null : buildLocalPage(city.slug, city.name, (city as CityServiceData).neighbourhoods ?? [], service.slug, SERVICES.findIndex(s => s.slug === service.slug));
   const serviceImage = SERVICE_IMAGES[service.slug] || SERVICE_IMAGES["kitchen-renovations"];
-  const stCatharinesBasement = isStCatharinesBasement(city.slug, service.slug);
+  const stCatharinesBasement = isStCatharinesBasement(city.slug, service.slug); const stCatharinesAdu = city.slug === "st-catharines" && service.slug === "additions-adu";
   const pageDescription = stCatharinesBasement
     ? stCatharinesBasementDescription
     : override?.metaDescription ?? serviceLocationDescription(service.slug, service.name, city.name);
@@ -602,9 +602,9 @@ export default async function CityServicePage({ params }: PageProps) {
       {/* LOCAL INSIGHT — unique city content for indexing */}
       <section className="py-14 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-black text-gray-900 mb-4">{serviceLabel} in {city.name}: Local Considerations</h2>
+          <h2 className="text-2xl font-black text-gray-900 mb-4">{stCatharinesAdu ? "Choosing the Right ADU for Your St. Catharines Property" : `${serviceLabel} in ${city.name}: Local Considerations`}</h2>
           <p className="text-gray-700 text-lg leading-relaxed mb-5">
-            {stCatharinesBasement ? (               <>                 Before you frame walls or lay flooring, check the basement after a heavy rain. Look for damp patches, white mineral deposits or water where the wall meets the floor. If dampness keeps coming back, find and fix the source before covering it up. The <a href="https://www.stcatharines.ca/water-utilities-and-services/basement-flooding/" className="text-red-600 font-medium underline">City of St. Catharines basement flooding guide</a> explains what to do if water gets in and how to report flooding.               </>             ) : override ? override.localInsight : local ? local.insight : (city as CityServiceData).cityDesc}
+            {stCatharinesBasement ? (               <>                 Before you frame walls or lay flooring, check the basement after a heavy rain. Look for damp patches, white mineral deposits or water where the wall meets the floor. If dampness keeps coming back, find and fix the source before covering it up. The <a href="https://www.stcatharines.ca/water-utilities-and-services/basement-flooding/" className="text-red-600 font-medium underline">City of St. Catharines basement flooding guide</a> explains what to do if water gets in and how to report flooding.               </>             ) : stCatharinesAdu ? (<>An interior or <Link href="/st-catharines/basement-finishing" className="text-red-600 font-medium hover:underline">basement suite</Link> uses space within the existing home; start by checking ceiling height, access and the available layout. A garage conversion starts with the existing structure and how utilities can reach it. A detached garden suite needs space on the lot, a practical access route and room for servicing. Compare these options before choosing a design and confirm what your property can accommodate.</>) : override ? override.localInsight : local ? local.insight : (city as CityServiceData).cityDesc}
           </p>
           {((city as CityServiceData).neighbourhoods ?? []).length > 0 && (
             <>
