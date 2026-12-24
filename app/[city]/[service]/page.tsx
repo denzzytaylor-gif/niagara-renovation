@@ -90,6 +90,11 @@ const isStCatharinesBasement = (citySlug: string, serviceSlug: string) =>
 
 const stCatharinesBasementDescription = "Planning basement renovations in St. Catharines? Start with moisture, ceiling height and insulation, then plan the layout and finishes for your home.";
 
+const isStCatharinesAdu = (citySlug: string, serviceSlug: string) =>
+  citySlug === "st-catharines" && serviceSlug === "additions-adu";
+
+const stCatharinesAduDescription = "Planning an ADU in St. Catharines? Compare basement suites, garage conversions and garden suites, then check zoning, servicing and permits for your lot.";
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city: citySlug, service: serviceSlug } = await params;
   const city = CITIES.find(c => c.slug === citySlug);
@@ -100,6 +105,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = serviceLocationTitle(service.slug, service.name, city.name);
   const description = isStCatharinesBasement(city.slug, service.slug)
     ? stCatharinesBasementDescription
+    : isStCatharinesAdu(city.slug, service.slug)
+    ? stCatharinesAduDescription
     : cityServiceOverrides[`${city.slug}/${service.slug}`]?.metaDescription ?? serviceLocationDescription(service.slug, service.name, city.name);
 
   return {
@@ -373,9 +380,11 @@ export default async function CityServicePage({ params }: PageProps) {
   const serviceLabel = override?.serviceLabel ?? service.name;
   const local = override ? null : buildLocalPage(city.slug, city.name, (city as CityServiceData).neighbourhoods ?? [], service.slug, SERVICES.findIndex(s => s.slug === service.slug));
   const serviceImage = SERVICE_IMAGES[service.slug] || SERVICE_IMAGES["kitchen-renovations"];
-  const stCatharinesBasement = isStCatharinesBasement(city.slug, service.slug); const stCatharinesAdu = city.slug === "st-catharines" && service.slug === "additions-adu";
+  const stCatharinesBasement = isStCatharinesBasement(city.slug, service.slug); const stCatharinesAdu = isStCatharinesAdu(city.slug, service.slug);
   const pageDescription = stCatharinesBasement
     ? stCatharinesBasementDescription
+    : stCatharinesAdu
+    ? stCatharinesAduDescription
     : override?.metaDescription ?? serviceLocationDescription(service.slug, service.name, city.name);
 
   const relatedServices = (RELATED_SERVICES[service.slug] ?? [])
@@ -541,6 +550,8 @@ export default async function CityServicePage({ params }: PageProps) {
             title={override?.bodyH2 ?? cityServiceBodyH2[service.slug]?.(city.name) ?? `Trusted ${service.name} Contractors in ${city.name}`}
             subtitle={stCatharinesBasement
               ? "Plan the layout around moisture, ceiling height and access before choosing finishes."
+              : stCatharinesAdu
+              ? "Start with what your lot, servicing and the City's zoning allow, then choose the type of unit."
               : override?.bodySubtitle ?? "Expert craftsmanship, local knowledge, and outstanding results — every time."}
             image={serviceImage}
             imageAlt={`${serviceLabel} in ${city.name}, Ontario`}
