@@ -1,14 +1,43 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { SERVICES, CITIES, PHONE } from "@/lib/data";
 
+// Local navigation pilot: on the St. Catharines hub and its service pages,
+// the Services menu links to the St. Catharines version of each service.
+const LOCAL_NAV_CITY = CITIES.find(c => c.slug === "st-catharines");
+
+function localNavCity(pathname: string | null) {
+  if (!LOCAL_NAV_CITY || !pathname) return null;
+  const [city, service, ...rest] = pathname.split("/").filter(Boolean);
+  if (city !== LOCAL_NAV_CITY.slug || rest.length > 0) return null;
+  if (service && !SERVICES.some(s => s.slug === service)) return null;
+  return LOCAL_NAV_CITY;
+}
+
+// Inset focus ring so keyboard focus is not clipped by the menus' overflow-hidden containers.
+const MENU_FOCUS = "focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-500";
+
+const samePath = (a: string | null, b: string) => (a ?? "").replace(/\/+$/, "") === b.replace(/\/+$/, "");
+
 export default function Header() {
+  const pathname = usePathname();
+  const localCity = localNavCity(pathname);
+  const serviceHref = (slug: string) => (localCity ? `/${localCity.slug}/${slug}` : `/services/${slug}`);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [citiesOpen, setCitiesOpen] = useState(false);
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
+  const servicesPointer = useRef("");
+
+  // Close the Services menu after a client-side route change.
+  useEffect(() => {
+    setServicesOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 200);
@@ -61,27 +90,60 @@ export default function Header() {
             </Link>
 
             {/* Services Dropdown */}
-            <div className="relative" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
-              <button className="text-gray-300 hover:text-white hover:bg-white/5 transition-all px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1">
+            <div
+              ref={servicesRef}
+              className="relative"
+              // Hover opens/closes for a mouse only; touch taps toggle via the button below.
+              onPointerEnter={e => e.pointerType === "mouse" && setServicesOpen(true)}
+              onPointerLeave={e => e.pointerType === "mouse" && setServicesOpen(false)}
+              onKeyDown={e => {
+                if (e.key === "Escape" && servicesOpen) {
+                  e.stopPropagation();
+                  setServicesOpen(false);
+                  servicesButtonRef.current?.focus();
+                }
+              }}
+              onBlur={e => {
+                if (!servicesRef.current?.contains(e.relatedTarget as Node | null)) setServicesOpen(false);
+              }}
+            >
+              <button
+                ref={servicesButtonRef}
+                type="button"
+                aria-expanded={servicesOpen}
+                aria-controls="services-menu"
+                onPointerDown={e => {
+                  servicesPointer.current = e.pointerType;
+                }}
+                // Enter/Space and touch taps toggle; a mouse click keeps the hover-opened menu open.
+                onClick={e => {
+                  const toggle = e.detail === 0 || servicesPointer.current !== "mouse";
+                  servicesPointer.current = "";
+                  setServicesOpen(open => (toggle ? !open : true));
+                }}
+                className="text-gray-300 hover:text-white hover:bg-white/5 transition-all px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1"
+              >
                 Services
                 <svg className={`w-3 h-3 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
                 </svg>
               </button>
-              <AnimatePresence>
-                {servicesOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -8, scale: 0.97 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute top-full left-0 bg-white rounded-2xl shadow-2xl py-2 w-64 mt-2 border border-gray-100 overflow-hidden"
-                  >
+              <div
+                id="services-menu"
+                className={`absolute top-full left-0 bg-white rounded-2xl shadow-2xl py-2 w-64 mt-2 border border-gray-100 overflow-hidden origin-top transition-all duration-150 ${
+                  servicesOpen ? "visible opacity-100 translate-y-0 scale-100" : "invisible opacity-0 -translate-y-2 scale-[0.97] pointer-events-none"
+                }`}
+              >
+                    {localCity && (
+                      <p className="px-4 pt-1 pb-2 text-xs font-semibold text-gray-500">Services in {localCity.name}</p>
+                    )}
                     {SERVICES.map(s => (
                       <Link
                         key={s.slug}
-                        href={`/services/${s.slug}`}
-                        className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-red-600 hover:text-white transition-colors group"
+                        href={serviceHref(s.slug)}
+                        prefetch={false}
+                        aria-current={samePath(pathname, serviceHref(s.slug)) ? "page" : undefined}
+                        className={`flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-red-600 hover:text-white transition-colors group ${MENU_FOCUS}`}
                       >
                         <svg className="w-4 h-4 text-red-600 group-hover:text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -90,9 +152,16 @@ export default function Header() {
                         <span className="font-medium">{s.name}</span>
                       </Link>
                     ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    {localCity && (
+                      <Link
+                        href="/services"
+                        prefetch={false}
+                        className={`block mt-1 px-4 pt-3 pb-2 border-t border-gray-100 text-sm font-semibold text-red-600 hover:bg-red-600 hover:text-white transition-colors ${MENU_FOCUS}`}
+                      >
+                        All services across Niagara Region
+                      </Link>
+                    )}
+              </div>
             </div>
 
             {/* Cities Dropdown */}
@@ -189,6 +258,9 @@ export default function Header() {
               </Link>
               <div>
                 <button
+                  type="button"
+                  aria-expanded={servicesOpen}
+                  aria-controls="mobile-services-menu"
                   className="text-gray-200 hover:text-red-400 py-2.5 px-3 rounded-lg text-sm font-medium w-full text-left flex justify-between hover:bg-white/5 transition-colors"
                   onClick={() => setServicesOpen(!servicesOpen)}
                 >
@@ -200,19 +272,28 @@ export default function Header() {
                 <AnimatePresence>
                   {servicesOpen && (
                     <motion.div
+                      id="mobile-services-menu"
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       className="pl-4 space-y-0.5 overflow-hidden"
                     >
+                      {localCity && (
+                        <p className="px-3 pt-1 pb-1 text-xs font-semibold text-gray-500">Services in {localCity.name}</p>
+                      )}
                       {SERVICES.map(s => (
-                        <Link key={s.slug} href={`/services/${s.slug}`} className="flex items-center gap-2 text-gray-400 hover:text-red-400 py-2 px-3 rounded-lg text-sm transition-colors" onClick={() => setMobileOpen(false)}>
+                        <Link key={s.slug} href={serviceHref(s.slug)} aria-current={samePath(pathname, serviceHref(s.slug)) ? "page" : undefined} className={`flex items-center gap-2 text-gray-400 hover:text-red-400 py-2 px-3 rounded-lg text-sm transition-colors ${MENU_FOCUS}`} onClick={() => setMobileOpen(false)}>
                           <svg className="w-3.5 h-3.5 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                           </svg>
                           {s.name}
                         </Link>
                       ))}
+                      {localCity && (
+                        <Link href="/services" className={`block text-red-400 hover:text-red-300 py-2 px-3 rounded-lg text-sm font-semibold transition-colors ${MENU_FOCUS}`} onClick={() => setMobileOpen(false)}>
+                          All services across Niagara Region
+                        </Link>
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
