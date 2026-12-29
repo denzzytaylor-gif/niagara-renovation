@@ -209,7 +209,7 @@ Old, single-pane or deteriorated double-pane windows are among the largest sourc
 
 Entry doors are another significant source of energy loss. Modern fiberglass and insulated steel doors with magnetic weatherstripping and multi-point locking systems eliminate drafts entirely while dramatically improving curb appeal.
 
-**Ontario Government Grants**: Homeowners who upgrade to eligible windows and doors may qualify for grants through the Canada Greener Homes program. Niagara Renovation Company can advise you on which products qualify.
+The Canada Greener Homes Grant is closed to new applicants in Ontario. If you’re planning to replace windows or doors, check the Home Renovation Savings program before starting work. A registered energy advisor can explain which products qualify and what other upgrades you’d need to complete.
 
 ## Basement Insulation and Air Sealing
 
@@ -406,6 +406,14 @@ Ready to transform your Niagara basement? Contact Niagara Renovation Company at 
   },
 };
 
+// Article-specific inline links: the exact phrase in that article's plain paragraphs becomes a link.
+// Articles not listed here render exactly as before.
+const ARTICLE_INLINE_LINKS: Record<string, { text: string; href: string }[]> = {
+  "energy-efficient-renovations-niagara": [
+    { text: "Home Renovation Savings program", href: "https://www.homerenovationsavings.ca/with-assessment" },
+  ],
+};
+
 const allPostsForNav = Object.entries(posts).map(([slug, p]) => ({ slug, title: p.title, category: p.category }));
 
 export async function generateStaticParams() {
@@ -478,6 +486,17 @@ export default async function BlogPostPage({ params }: PageProps) {
         return (
           <p key={i} className="text-gray-700 leading-relaxed mb-4 text-lg">
             <strong className="text-gray-900 font-bold">{boldPart}:</strong>{rest}
+          </p>
+        );
+      }
+      const link = ARTICLE_INLINE_LINKS[slug]?.find(l => trimmed.includes(l.text));
+      if (link) {
+        const at = trimmed.indexOf(link.text);
+        return (
+          <p key={i} className="text-gray-700 leading-relaxed mb-4 text-lg">
+            {trimmed.slice(0, at)}
+            <a href={link.href} className="text-red-600 font-semibold underline hover:text-red-700">{link.text}</a>
+            {trimmed.slice(at + link.text.length)}
           </p>
         );
       }
