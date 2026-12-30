@@ -59,13 +59,18 @@ export default async function CityPage({ params }: PageProps) {
     "areaServed": { "@type": "City", "name": city.name, "addressRegion": "ON", "addressCountry": "CA" },
   };
 
+  // Grimsby-only permit wording (approved one-page update); every other city is unchanged.
+  const isGrimsby = city.slug === "grimsby";
+
   // One FAQ source for both the visible FAQ section and the FAQPage schema,
   // so the two always match. Timeline answer avoids unverified start dates.
   const faqs = [
     { q: `How do I get a renovation quote in ${city.name}?`, a: `Contact us for a free, no-obligation estimate in ${city.name}. Call (647) 797-9471, fill out our online form, or email info@niagararenovationcompany.com. We respond within 2 business hours and provide a detailed written estimate.` },
     { q: `Are you licensed to renovate in ${city.name}, Ontario?`, a: `Yes, Niagara Renovation Company is fully licensed and insured to operate throughout ${city.name} and all of Niagara Region. We carry comprehensive liability insurance and WSIB coverage.` },
     { q: `How long does a renovation take in ${city.name}?`, a: `Project timelines vary based on scope and complexity. We'll discuss the expected timeline when we review your project. Call (647) 797-9471 to discuss your project in ${city.name}.` },
-    { q: `Do you handle permits in ${city.name}?`, a: `Yes, we handle all permit applications and inspections for renovation projects in ${city.name}. We are familiar with local building codes and requirements.` },
+    { q: `Do you handle permits in ${city.name}?`, a: isGrimsby
+      ? "We discuss permit responsibilities with you before work begins and coordinate the applications and inspections included in your project scope. The Town of Grimsby handles building approvals; electrical notifications and inspections are handled separately through the Electrical Safety Authority when required. The property owner remains responsible for ensuring required approvals are obtained."
+      : `Yes, we handle all permit applications and inspections for renovation projects in ${city.name}. We are familiar with local building codes and requirements.` },
   ];
 
   const faqSchema = {
@@ -187,9 +192,17 @@ export default async function CityPage({ params }: PageProps) {
           <p className="text-gray-700 text-lg leading-relaxed mb-4">
             {city.name} is one of the most wonderful communities in Niagara Region to work in. The homeowners here take tremendous pride in their properties, and we share that pride in every project we undertake. {city.landmark.charAt(0).toUpperCase() + city.landmark.slice(1)}, {city.name} offers a unique mix of architectural styles and neighbourhood characters that keep our work interesting and deeply rewarding.
           </p>
+          {isGrimsby ? (
+          <p className="text-gray-700 text-lg leading-relaxed mb-4">
+            Planning a renovation in Grimsby starts with deciding what you want to change. A cabinet-only update may not need the same approvals as relocating a doorway, reworking plumbing or taking down a wall. For a basement, a new bedroom or separate suite can change the permit requirements. Before finalizing the design, check the property’s zoning and the{" "}
+            <a href="https://www.grimsby.ca/build-and-invest/building-department/do-i-need-a-permit/" className="text-red-600 font-semibold underline hover:text-red-700">Town’s building permit guidance</a>{" "}
+            so the scope and budget reflect the work that is actually needed.
+          </p>
+          ) : (
           <p className="text-gray-700 text-lg leading-relaxed mb-4">
             From established mature neighbourhoods with character-filled older homes to newer subdivisions with modern open-concept layouts, we have the expertise to handle the full range of renovation challenges that {city.name} homes present. Our familiarity with local suppliers, building departments, and permit processes means your {city.name} renovation will proceed as smoothly as possible — with fewer surprises and more predictable outcomes.
           </p>
+          )}
           <p className="text-gray-700 text-lg leading-relaxed mb-4">
             We are fully licensed general contractors operating throughout {city.name} and all of Niagara Region. Every project we take on is covered by comprehensive commercial general liability insurance, WSIB coverage for all workers on your property, and our industry-leading 5-year workmanship warranty. You should never have to wonder whether your contractor has the credentials, coverage, and commitment to stand behind their work — with us, you will never have to.
           </p>
